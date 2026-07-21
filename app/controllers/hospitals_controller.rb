@@ -18,7 +18,6 @@ class HospitalsController < ApplicationController
     @hospital = Hospital.new(params_hospital)
 
     if @hospital.save
-      redirect_to hospitals_path, notice: "#{@hospital.name} added successfully"
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,18 +25,14 @@ class HospitalsController < ApplicationController
 
   def update
     if @hospital.update(params_hospital)
-      redirect_to hospitals_path, notice: "#{@hospital.name} updated successfully"
     else
       render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-     @hospital.destroy
-      respond_to do |format| 
-        format.turbo_stream
-      end
-    end
+    @hospital.destroy
+  end
 
   private
 
