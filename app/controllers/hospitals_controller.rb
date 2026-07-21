@@ -33,10 +33,11 @@ class HospitalsController < ApplicationController
   end
 
   def destroy
-    @hospital.destroy
-
-    redirect_to hospitals_path, notice: "Hospital #{@hospital.name} deleted successfully"
-  end
+     @hospital.destroy
+      respond_to do |format| 
+        format.turbo_stream
+      end
+    end
 
   private
 
