@@ -26,7 +26,6 @@ class HospitalsController < ApplicationController
 
   def update
     if @hospital.update(params_hospital)
-      redirect_to hospitals_path, notice: "#{@hospital.name} updated successfully"
     else
       render :edit, status: :unprocessable_entity
     end
