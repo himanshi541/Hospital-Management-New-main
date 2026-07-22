@@ -16,9 +16,7 @@ class HospitalsController < ApplicationController
 
   def create
     @hospital = Hospital.new(params_hospital)
-
     if @hospital.save
-      redirect_to hospitals_path, notice: "#{@hospital.name} added successfully"
     else
       render :new, status: :unprocessable_entity
     end
