@@ -1,18 +1,19 @@
-%div{style: "display:flex; justify-content:center;"}
-  %div
-    %h1{style:"color:navy;"} Hospitals
-    - if notice
-      %p{color: "red"}
-        =notice
+= turbo_frame_tag "tab" do
+  %div{style: "display:flex; justify-content:center;"}
     %div
-      #notification
-    
-    = link_to "New hospital", new_hospital_path, data: {turbo_frame: "modal"}
-    = turbo_frame_tag "modal"      
-    
-    %table{border: "1"}
-      %thead
-        %tr
-          %th Name
-      %tbody#hospitals
-        = render @hospitals
+      %h1{style:"color:navy;"} Hospitals
+      - if notice
+        %p{color: "red"}
+          =notice
+      %div
+        #notification
+      
+      = link_to "New hospital", new_hospital_path, data: {turbo_frame: "modal"}
+      = turbo_frame_tag "modal"      
+      
+      %table{border: "1"}
+        %thead
+          %tr
+            %th Name
+        %tbody#hospitals
+          = render @hospitals
