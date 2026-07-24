@@ -1,4 +1,6 @@
 = turbo_frame_tag "modal" do
   = simple_form_for hospital do |form|
     = form.input :name
+    = form.email_field :admin_email
+    = form.input :address
     = form.submit
