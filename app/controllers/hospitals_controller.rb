@@ -31,7 +31,7 @@ class HospitalsController < ApplicationController
 
   def destroy
      @hospital.destroy
-      respond_to do |format| 
+      respond_to do |format|
         format.turbo_stream
       end
     end
@@ -39,7 +39,7 @@ class HospitalsController < ApplicationController
   private
 
   def params_hospital
-    params.require(:hospital).permit(:name,:admin_email, :address)
+    params.require(:hospital).permit(:name, :admin_email, :address)
   end
 
   def set_hospital
