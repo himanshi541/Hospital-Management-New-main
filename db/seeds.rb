@@ -4,7 +4,7 @@
 require "faker"
 
 1000.times do
-  Hospital.create!(name: Faker::Company.unique.name, admin_email: Faker::Internet.unique.email)
+  Hospital.create!(name: Faker::Company.unique.name, admin_email: Faker::Internet.unique.email, address: Faker::Address.full_address)
 end
 
-puts "Hospitals Created"
+puts "#{Hospital.count} Hospitals Created"

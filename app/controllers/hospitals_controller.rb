@@ -31,7 +31,7 @@ class HospitalsController < ApplicationController
 
   def destroy
      @hospital.destroy
-      respond_to do |format| 
+      respond_to do |format|
         format.turbo_stream
       end
     end
